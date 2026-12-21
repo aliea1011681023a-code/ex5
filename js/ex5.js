@@ -1,10 +1,9 @@
 // JavaScript Document
 
 $(document).ready(function(){
-
 //load
-  $("nav").load("nav.html");
-  $("footer").load("footer.html"); 
+	$("nav").load("nav.html");
+	$("footer").load("footer.html");
 
 //menu
 	$(".menu").click(function(){ 
@@ -20,40 +19,38 @@ $(document).ready(function(){
 //click event
 	$(".list").click(function(){
     $(this).addClass("ch_bg").siblings().removeClass("ch_bg");
-    getcon('js/list.json',$(this).data("file"));
+    getcon('js/list.json', $(this).data("file"));
 		var _index = $(this).index();
 		$(".content").stop(true, true).hide().eq(_index).fadeIn(600); 
 	});
 
 //JSON
-function getcon(filename,type) {
+function getcon(filename, type) {
 	
 	$.getJSON(filename, function(data){
+		
+		$(".content").empty();
+		
+		$.each(data, function(index, en){	
+		
+      var html = '<!--card-->';
+      html +='<div class="card">';
+      html +='<a href="#">';
+      html +='<div class="imgbox">';
+      html +='<img src="'+en.image+'">';
+      html +='</div>';
+      html +='<h3>'+en.title+'</h3>';
+      html +='<span>'+en.material+'</span><br>';
+      html +='<span>'+en.size+'</span><br>';
+      html +='<span>'+en.year+'</span><br>';
+      html +='</a>';
+      html +='</div>' //最後不用分號
 
-    $("content").empty();
-
-    $.each(data, function(index, en){
-
-        var html='<!--card-->';
-        html += '<div class="card">';
-        html += '<a href="#">';
-        html += '<div class="imgbox">';
-        html += '<img src="'+en.image+'">';
-        html += '</div>';
-        html += '<h3>'+en.title +'</h3>';
-        html += '<span>'+en.material +'</span><br>';
-        html += '<span>'+en.size +'</span><br>';
-        html += '<span>'+en.year +'</span><br>';
-        html += '</a>';
-        html += '</div>'//最後一個不會有分號
-
-        if(en.type == type){
+      if(en.type == type){
 		    $(".content").append(html);
-        }
-
-    });
+		  }
 		
-		
+		});
 	});
 	return false;
 }
@@ -82,4 +79,3 @@ $(".list").eq(0).click();
       });
 
 });
-
